@@ -1,7 +1,7 @@
 # venuandvena.com
 
 The Venu & Vena website: the home of the kids' brand, for parents of 3 to 5 year olds. It shows the
-YouTube episodes and Shorts, our apps (Echo Pals first) and a feedback form, in the channel's Paper
+YouTube episodes and Shorts, our apps (Lively Worlds first) and a feedback form, in the channel's Paper
 Garden look.
 
 It is a Cloudflare Worker with static assets on the "Venu and Vena" Cloudflare account (which also
@@ -46,5 +46,7 @@ python3 tools/sync_videos.py   # needs YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET,
 
 ## Fixed addresses
 
-The Echo Pals app links to these, so they must never change: `/echopals`, `/echopals/privacy`,
-`/echopals/support`.
+The Lively Worlds app links to these, so they must never change: `/livelyworlds`,
+`/livelyworlds/privacy`, `/livelyworlds/support`. The app was called Echo Pals until 31 December
+2026; `/echopals`, `/echopals/privacy` and `/echopals/support` are sent on to them by
+`src/worker.js`, for good.

@@ -49,6 +49,11 @@ export default {
       url.hostname = url.hostname.slice(4);
       return Response.redirect(url.toString(), 301);
     }
+    const moved = newAddress(url.pathname);
+    if (moved) {
+      url.pathname = moved;
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname.startsWith('/thumb/')) return secure(await thumbnail(url, ctx));
     if (url.pathname === '/api/feedback' && request.method === 'POST') {
       return secure(await feedback(request, env));
@@ -243,7 +248,13 @@ const CHOICES = {
   found: ['youtube search', 'youtube suggested', 'instagram', 'friend or family', 'other'],
 };
 const SERIES = ['Alphabet', 'Numbers', 'Number Games', 'Colours', 'Shapes', 'Animal Friends', 'ABC Words',
-  'A to Z show', 'Shorts', 'Echo Pals'];
+  'A to Z show', 'Shorts', 'Lively Worlds'];
+// The app's pages under its old name (Echo Pals, until 31 December 2026). App versions and App Store
+// Connect link to these, so they must always be sent on to the new ones.
+export function newAddress(path) {
+  const m = /^\/echopals(\/privacy|\/support)?(?:\.html|\/)?$/i.exec(path);
+  return m ? `/livelyworlds${(m[1] || '').toLowerCase()}` : null;
+}
 const TEXTS = ['liked', 'confusing', 'next', 'other'];
 const MAX_TEXT = 2000;
 const MAX_PER_HOUR = 60;  // all visitors together; a flood is refused, real parents never get near it

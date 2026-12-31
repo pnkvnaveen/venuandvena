@@ -7,10 +7,10 @@
 //   dist/sitemap.xml        every layout page, except ones whose header says "index: no"
 //                           (those also get a robots noindex tag)
 //
-// A page file at pages/about.html is served at /about, pages/echopals/privacy.html at
-// /echopals/privacy. A page whose header says "layout: none" is copied unchanged.
+// A page file at pages/about.html is served at /about, pages/livelyworlds/privacy.html at
+// /livelyworlds/privacy. A page whose header says "layout: none" is copied unchanged.
 //
-// A page whose header says "chrome: app" is one the Echo Pals app opens (behind its grown-up
+// A page whose header says "chrome: app" is one the Lively Worlds app opens (behind its grown-up
 // gate, in an in-app web sheet). Apple's Kids Category rules want no way out from there, so it
 // gets a header and footer with no site menu, no YouTube or Instagram, only email and the
 // app's own pages. `npm run check` makes sure such a page links nowhere else.
@@ -157,22 +157,22 @@ const SITE_FOOTER_LINKS = `    <ul class="footer-links" role="list">
       <li><a href="/privacy">Privacy</a></li>
     </ul>`;
 
-// The pages the Echo Pals app opens (scripts/check.mjs has the same list): the logo is not a
+// The pages the Lively Worlds app opens (scripts/check.mjs has the same list): the logo is not a
 // link, and the only links are to each other and to email.
-const APP_PAGES = ['/echopals/privacy', '/echopals/support'];
+const APP_PAGES = ['/livelyworlds/privacy', '/livelyworlds/support'];
 
 function appHeader(path) {
   const nav = (href, label) => `      <a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`;
   return `    <span class="logo"><img src="/img/wordmark.webp" alt="Venu &amp; Vena" width="820" height="241"></span>
-    <nav class="menu" aria-label="Echo Pals">
-${[nav('/echopals/privacy', 'Privacy'), nav('/echopals/support', 'Help')].join('\n')}
+    <nav class="menu" aria-label="Lively Worlds">
+${[nav('/livelyworlds/privacy', 'Privacy'), nav('/livelyworlds/support', 'Help')].join('\n')}
     </nav>`;
 }
 
 const APP_FOOTER_LINKS = `    <ul class="footer-links" role="list">
       <li><a href="mailto:hello@venuandvena.com">Email us</a></li>
-      <li><a href="/echopals/support">Echo Pals help</a></li>
-      <li><a href="/echopals/privacy">Echo Pals privacy</a></li>
+      <li><a href="/livelyworlds/support">Lively Worlds help</a></li>
+      <li><a href="/livelyworlds/privacy">Lively Worlds privacy</a></li>
     </ul>`;
 
 // ---------------------------------------------------------------- pages
