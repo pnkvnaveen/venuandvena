@@ -2,12 +2,12 @@
 //  1. no page loads anything from another site (scripts, styles, images, fonts, frames);
 //     plain links out (<a href>) are fine
 //  2. every page has a title, a description and one <h1>
-//  3. the pages the Echo Pals app opens link only to each other and to email (Kids Category)
+//  3. the pages the Lively Worlds app opens link only to each other and to email (Kids Category)
 //  4. the Worker picks the newest episode from the channel feed correctly
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import { additions, newestFromFeed, parseFeed, readAnswers } from '../src/worker.js';
+import { additions, newAddress, newestFromFeed, parseFeed, readAnswers } from '../src/worker.js';
 
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
@@ -38,9 +38,9 @@ for (const file of walk(DIST)) {
   }
 }
 
-// The Echo Pals app opens these pages behind its grown-up gate. Apple's Kids Category rules
+// The Lively Worlds app opens these pages behind its grown-up gate. Apple's Kids Category rules
 // want no way from there to other sites (YouTube, Instagram, a shop) or the rest of this site.
-const APP_PAGES = ['/echopals/privacy', '/echopals/support'];
+const APP_PAGES = ['/livelyworlds/privacy', '/livelyworlds/support'];
 for (const path of APP_PAGES) {
   const html = readFileSync(join(DIST, `${path.slice(1)}.html`), 'utf8');
   if (!/class="logo"/.test(html) || /<a class="logo"/.test(html)) fail(`${path}: needs "chrome: app" (no site menu or links out)`);
@@ -50,13 +50,13 @@ for (const path of APP_PAGES) {
       fail(`${path}: links to ${href}; the app's pages may link only to each other and to email`);
     }
   }
-  if (/echopals\.venuandvena\.com|workers\.dev/i.test(html)) fail(`${path}: mentions the web app's address`);
+  if (/(echopals|livelyworlds)\.venuandvena\.com|workers\.dev/i.test(html)) fail(`${path}: mentions the web app's address`);
 }
 
 // The sitemap lists every page Google should index, and no page that says noindex.
 const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
 const inSitemap = [...sitemap.matchAll(/<loc>https:\/\/venuandvena\.com([^<]*)<\/loc>/g)].map((m) => m[1]);
-for (const must of ['/', '/videos', '/apps', '/about', '/feedback', '/echopals', '/echopals/privacy', '/echopals/support']) {
+for (const must of ['/', '/videos', '/apps', '/about', '/feedback', '/livelyworlds', '/livelyworlds/privacy', '/livelyworlds/support']) {
   if (!inSitemap.includes(must)) fail(`sitemap.xml: missing ${must}`);
 }
 for (const path of inSitemap) {
@@ -66,6 +66,14 @@ for (const path of inSitemap) {
   if (/name="robots" content="noindex"/.test(html)) fail(`sitemap.xml: ${path} is noindex`);
 }
 if (!/^Sitemap: https:\/\/venuandvena\.com\/sitemap\.xml$/m.test(readFileSync(join(DIST, 'robots.txt'), 'utf8'))) fail('robots.txt: no Sitemap line');
+
+// The old addresses are in released app versions: each must go to a page that exists.
+for (const [old, now] of [['/echopals', '/livelyworlds'], ['/echopals/', '/livelyworlds'], ['/echopals/privacy', '/livelyworlds/privacy'],
+  ['/echopals/support', '/livelyworlds/support'], ['/echopals/support.html', '/livelyworlds/support']]) {
+  assert.equal(newAddress(old), now);
+  assert.ok(inSitemap.includes(now));
+}
+for (const other of ['/', '/livelyworlds', '/echopalsx', '/echopals/other']) assert.equal(newAddress(other), null);
 
 const feed = `<feed><entry><yt:videoId>AAAAAAAAAAA</yt:videoId><title>Hop! | Venu &amp; Vena #Shorts</title><published>2026-11-25T06:30:00+00:00</published></entry>
 <entry><yt:videoId>4tEcUF1olMw</yt:videoId><title>Bug Hunt: Garden Bugs for Kids | Animal Friends with Venu &amp; Vena | Episode 6</title><published>2026-11-24T11:30:00+00:00</published></entry></feed>`;

@@ -294,7 +294,7 @@ p { margin: 0 0 0.8em; }
 .ticks li { margin-bottom: 0.5em; padding-left: 0.2em; }
 .ticks li::marker { color: var(--venu); font-size: 1.2em; }
 
-/* ---------------------------------------------------------------- apps and Echo Pals */
+/* ---------------------------------------------------------------- apps and Lively Worlds */
 
 .app-list { list-style: none; padding: 0; margin: 8px 0 20px; display: grid; gap: 16px; }
 .app-list h2 { margin-bottom: 0.2em; }
